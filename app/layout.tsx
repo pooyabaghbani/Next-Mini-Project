@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Link from "next/link";
+import Toggle from "@/components/Toggle";
+import { ThemeProvider } from "next-themes";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -36,26 +38,30 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-dvh`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-dvh transition-colors duration-300 bg-bg-light dark:bg-bg-dark`}
       >
-        <header className="h-22 bg-red-200 flex items-center justify-between absolute right-0 left-0">
-          <ul className="flex h-full items-center gap-4 pl-4">
-            <li>
-              <Link href="/">Form</Link>
-            </li>
-            <li>
-              <Link href="dashboard">Dashboard</Link>
-            </li>
-            <li>
-              <Link href="components">UI Components</Link>
-            </li>
-          </ul>
-          {/* implement dark mode */}
-          <p className="pr-4">Darkmode toggle</p>
-        </header>
-        {children}
+        <ThemeProvider attribute="class">
+          <header className="h-22 bg-components-light dark:bg-components-dark dark:text-white flex items-center justify-between absolute right-0 left-0">
+            <ul className="flex h-full items-center gap-4 pl-4">
+              <li>
+                <Link href="/">Form</Link>
+              </li>
+              <li>
+                <Link href="dashboard">Dashboard</Link>
+              </li>
+              <li>
+                <Link href="components">UI Components</Link>
+              </li>
+            </ul>
+            {/* implement dark mode */}
+            <div className="pr-4">
+              <Toggle />
+            </div>
+          </header>
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );

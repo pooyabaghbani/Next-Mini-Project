@@ -27,7 +27,7 @@ async function page() {
   });
   const users: user[] = await res.json();
   return (
-    <div className="grid grid-cols-3 gap-3 pt-30 p-10">
+    <div className="grid grid-cols-3 gap-3 pt-30 p-10 ">
       {users.map(user => (
         <Card key={user.id} className="h-fit">
           <CardHeader>

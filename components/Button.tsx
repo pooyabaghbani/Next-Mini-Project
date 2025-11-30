@@ -11,8 +11,9 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 const variants = {
   default: "bg-primary text-white hover:bg-primary/90",
   danger: "bg-danger text-white hover:bg-danger/90",
-  outline: "border border-black/10 bg-white hover:bg-black/5",
-  ghost: "hover:bg-black/5",
+  outline:
+    "border border-black/10 bg-white hover:bg-black/5 dark:bg-white/5 dark:border-white/10",
+  ghost: "hover:bg-black/5 dark:hover:bg-white/5",
 };
 
 const sizes = {
